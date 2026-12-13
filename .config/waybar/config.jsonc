@@ -27,6 +27,8 @@
       "default" : " ◇ ",
     },
     "persistant-workspaces" : {"*":3},
+    "tooltip" : false,
+    "tooltip-format" : "",
 
   },
 

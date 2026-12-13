@@ -41,7 +41,9 @@ hl.env("HYPRCURSOR_SIZE", "24")
 hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl --user start hyprpolkitagent") -- auth daemon
     hl.exec_cmd("waybar")
-    hl.exec_cmd("hyprpaper")
+    -- retry: hyprpaper can die at login while monitors are still being set up
+    -- (eDP-1 disabled -> DP-3), which left the desktop with no wallpaper
+    hl.exec_cmd("sh -c 'for i in 1 2 3 4 5; do hyprpaper && break; sleep 1; done'")
 end)
 
 
@@ -250,4 +252,11 @@ hl.layer_rule({
     name    = "no_anim_for_selection",
     match   = { namespace = "selection" },
     no_anim = true,
+})
+
+-- rofi sidebar: force slide-in from the left (auto-direction picks top for full-height layers)
+hl.layer_rule({
+    name      = "rofi_slide_left",
+    match     = { namespace = "rofi" },
+    animation = "slide left",
 })
